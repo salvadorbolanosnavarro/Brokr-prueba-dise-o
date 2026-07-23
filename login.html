@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<script>
+  /* Detección temprana del WebView nativo iOS (antes de pintar la pantalla)
+     para que los botones de OAuth de Google no parpadeen antes de ocultarse.
+     capacitor-bridge.js (defer) vuelve a aplicar esta misma clase más tarde. */
+  (function () {
+    try {
+      if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
+        document.documentElement.classList.add('is-ios-native');
+        window.__BROQUER_IOS_NATIVE__ = true;
+      }
+    } catch (e) {}
+  })();
+</script>
+<link rel="icon" type="image/png" href="isotipo-black.png"/>
+<link rel="apple-touch-icon" href="isotipo-black.png"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Broquer — Acceso</title>
+<link rel="manifest" href="manifest.json"/>
+<meta name="theme-color" content="#FFFFFF"/><!-- AUDIT-EXEMPT-LINE: meta no acepta var(); espejo de --bone -->
+<link rel="stylesheet" href="brokr-theme.css"/>
+<style>
+/* ════════════════════════════════════════════════════════════
+   BROQUER — Acceso · Edición "Design System 2026"
+   Panel claro a la izquierda, formulario blanco a la derecha.
+   Azul Broquer = acción. Gris 900 = tinta. Manrope única.
+   ════════════════════════════════════════════════════════════ */
+html, body { background: var(--bone); min-height: 100%; }
+body { overflow-y: auto; color: var(--ink); font-family: var(--font-sans); }
+
+/* ── Page shell ─────────────────────────────── */
+.bk-auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 980px) {
+  .bk-auth { grid-template-columns: 1fr 1.05fr; }
+}
+
+/* ── LEFT: panel editorial (solo desktop) ───── */
+.bk-hero {
+  display: none;
+  background: linear-gradient(160deg, var(--paper) 0%, var(--paper-2) 100%);
+  border-right: 1px solid var(--line);
+  color: var(--ink);
+  padding: 56px 56px 48px;
+  position: relative;
+  overflow: hidden;
+}
+@media (min-width: 980px) { .bk-hero { display: flex; flex-direction: column; justify-content: space-between; } }
+.bk-hero__top { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
+.bk-hero__mark img { height: 34px; width: auto; display: block; }
+.bk-hero__body { position: relative; z-index: 1; max-width: 520px; }
+.bk-hero__eyebrow {
+  display: inline-flex; align-items: center;
+  font-size: var(--fs-label-3); font-weight: 700; letter-spacing: 0.02em;
+  color: var(--sky-blue); background: var(--forest-soft);
+  padding: 6px 12px; border-radius: var(--r-pill); margin-bottom: 22px;
+}
+.bk-hero__hed {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(32px, 3.4vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+.bk-hero__hed em { font-style: normal; color: var(--sky-blue); }
+.bk-hero__sub {
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--ink-3);
+  max-width: 460px;
+}
+.bk-hero__foot {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line-2);
+}
+.bk-hero__stat .v {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2); font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.bk-hero__stat .l {
+  font-size: var(--fs-label-3); letter-spacing: 0.02em;
+  color: var(--ink-3);
+  margin-top: 6px;
+}
+
+/* ── RIGHT: form panel ────────────────────────── */
+.bk-form-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px 64px;
+  background: var(--bone);
+}
+.bk-form {
+  width: 100%;
+  max-width: 420px;
+}
+.bk-form__brand {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 40px;
+}
+.bk-form__brand img { height: 32px; width: auto; }
+@media (min-width: 980px) {
+  .bk-form__brand { display: none; }
+}
+
+.bk-form__hed {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2); font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 8px;
+  line-height: 1.15;
+}
+.bk-form__sub {
+  font-size: var(--fs-sm); color: var(--ink-3);
+  margin-bottom: 32px; line-height: 1.5;
+}
+
+/* Tabs (segmented) */
+.bk-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--paper);
+  padding: 4px;
+  border-radius: var(--r-sm);
+  margin-bottom: 28px;
+  border: 1px solid var(--line);
+}
+.bk-seg__btn {
+  appearance: none;
+  border: none; background: transparent;
+  height: 40px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm); font-weight: 600;
+  color: var(--ink-3);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all var(--dur) var(--ease);
+  letter-spacing: -0.005em;
+}
+.bk-seg__btn.is-active { background: var(--bone); color: var(--ink); font-weight: 700; box-shadow: var(--shadow-xs); }
+
+/* Field */
+.bk-field { margin-bottom: 18px; }
+.bk-field label { display: block; font-size: var(--fs-sm); font-weight: 600; color: var(--ink-2); margin-bottom: 7px; letter-spacing: -0.005em; }
+
+/* Forgot row */
+.bk-forgot { font-size: var(--fs-sm); text-align: right; margin: -4px 0 20px; }
+.bk-forgot a { color: var(--sky-blue); font-weight: 600; text-decoration: none; }
+.bk-forgot a:hover { text-decoration: underline; }
+
+/* Buttons */
+.bk-submit {
+  width: 100%;
+  height: 52px;
+  border: none;
+  background: var(--sky-blue);
+  color: #fff;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-body); font-weight: 700;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background var(--dur) var(--ease), transform var(--dur) var(--ease);
+  margin-top: 6px;
+}
+.bk-submit:hover { background: var(--sky-blue-press); }
+.bk-submit:active { transform: scale(.985); }
+.bk-submit:disabled { background: var(--line-2); color: var(--mute); cursor: not-allowed; }
+
+.bk-divider {
+  display: flex; align-items: center; gap: 14px;
+  margin: 26px 0 18px;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+}
+.bk-divider::before, .bk-divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--line);
+}
+
+.bk-oauth {
+  width: 100%; height: 50px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px;
+  background: var(--bone); color: var(--ink);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm); font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all var(--dur) var(--ease);
+}
+.bk-oauth:hover { background: var(--paper); border-color: var(--line-3); }
+
+/* ── App nativa iOS: ocultar OAuth de Google y su separador ── */
+.is-ios-native .bk-oauth { display: none !important; }
+.is-ios-native .bk-divider { display: none !important; }
+.bk-faceid {
+  text-align: center; font-size: var(--fs-sm); color: var(--ink-3);
+  margin-top: 22px;
+  display: flex; justify-content: center; align-items: center; gap: 6px;
+}
+
+.bk-msg {
+  padding: 12px 14px; border-radius: var(--r-sm);
+  font-size: var(--fs-sm); line-height: 1.5;
+  margin-bottom: 16px; display: none;
+  border: 1px solid transparent;
+}
+.bk-msg.is-err { display: block; background: var(--danger-soft); color: var(--danger); border-color: rgba(217,45,32,.20); }
+.bk-msg.is-ok  { display: block; background: var(--success-soft); color: var(--success); border-color: rgba(3,152,85,.25); }
+
+.bk-legal-check {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin: 16px 0 6px;
+  font-size: var(--fs-sm); color: var(--ink-3); line-height: 1.55;
+  cursor: pointer;
+}
+.bk-legal-check input[type=checkbox] {
+  width: 16px; height: 16px; margin-top: 3px;
+  accent-color: var(--sky-blue); cursor: pointer; flex-shrink: 0;
+}
+.bk-legal-check a {
+  color: var(--sky-blue); font-weight: 600;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+
+.bk-legal {
+  margin-top: 20px;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+  text-align: center;
+  line-height: 1.6;
+}
+.bk-legal a {
+  color: var(--sky-blue); text-decoration: underline; text-underline-offset: 2px;
+  font-weight: 600;
+}
+
+/* Insignia Meta Tech Provider — discreta, bajo el aviso legal */
+.bk-meta {
+  margin-top: 22px;
+  display: flex; justify-content: center; line-height: 0;
+  opacity: .45; transition: opacity var(--dur) var(--ease);
+}
+.bk-meta:hover { opacity: .8; }
+.bk-meta img { height: 22px; width: auto; display: block; }
+
+.bk-foot {
+  margin-top: 32px;
+  font-size: var(--fs-caption);
+  color: var(--ink-3);
+  text-align: center;
+}
+
+/* Spinner */
+.bk-spin { display: inline-block; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: bk-spin .7s linear infinite; }
+@keyframes bk-spin { to { transform: rotate(360deg); } }
+
+/* Splash */
+#splash {
+  position: fixed; inset: 0;
+  background: var(--bone);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999;
+  transition: opacity .6s var(--ease);
+}
+#splash .mark {
+  width: min(44vw, 220px);
+  animation: pulseIn .9s var(--ease);
+}
+#splash .mark img {
+  width: 100%; height: auto; display: block;
+}
+@keyframes pulseIn {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- Splash -->
+<div id="splash"><div class="mark"><img src="logotipo-black.png" alt="Broquer"/></div></div>
+
+<div class="bk-auth">
+
+  <!-- HERO (desktop) -->
+  <aside class="bk-hero">
+    <div class="bk-hero__top">
+      <div class="bk-hero__mark"><img src="logotipo-black.png" alt="Broquer"/></div>
+    </div>
+    <div class="bk-hero__body">
+      <div class="bk-hero__eyebrow">Plataforma operativa con IA</div>
+      <h1 class="bk-hero__hed">La plataforma que impulsa tu <em>inmobiliaria.</em></h1>
+      <p class="bk-hero__sub">Software único en el mundo. El asistente inmobiliario más inteligente de la historia, fichas técnicas automáticas, contratos automáticos, cálculo de ISR, estimaciones de valor automáticas, edición de imágenes automática y más. En un solo lugar.</p>
+      <div class="bk-hero__foot">
+        <div class="bk-hero__stat"><div class="v">10,000+</div><div class="l">Agentes activos</div></div>
+        <div class="bk-hero__stat"><div class="v">$500M</div><div class="l">En comisiones</div></div>
+        <div class="bk-hero__stat"><div class="v">10</div><div class="l">Países LATAM</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- FORM -->
+  <main class="bk-form-wrap">
+    <div class="bk-form">
+
+      <div class="bk-form__brand">
+        <img src="logotipo-black.png" alt="Broquer"/>
+      </div>
+
+      <h2 class="bk-form__hed" id="form-title">Bienvenido</h2>
+      <p class="bk-form__sub" id="form-sub">Inicia sesión para continuar a tu cuenta.</p>
+
+      <div class="bk-seg" role="tablist">
+        <button class="bk-seg__btn is-active" id="seg-login"  onclick="setTab('login')">Iniciar sesión</button>
+        <button class="bk-seg__btn"           id="seg-signup" onclick="setTab('signup')">Crear cuenta</button>
+      </div>
+
+      <div class="bk-msg" id="msg"></div>
+
+      <!-- LOGIN -->
+      <form id="form-login" onsubmit="event.preventDefault();doLogin()">
+        <div class="bk-field">
+          <label for="l-email">Correo electrónico</label>
+          <input class="bk-input" type="email" id="l-email" placeholder="tu@correo.com" autocomplete="email"/>
+        </div>
+        <div class="bk-field">
+          <label for="l-pass">Contraseña</label>
+          <input class="bk-input" type="password" id="l-pass" placeholder="••••••••" autocomplete="current-password"/>
+        </div>
+        <div class="bk-forgot"><a href="#" onclick="doForgot();return false">¿Olvidaste tu contraseña?</a></div>
+        <button type="submit" class="bk-submit" id="btn-login">Continuar</button>
+
+        <div class="bk-divider">o</div>
+
+        <button type="button" class="bk-oauth" onclick="doGoogle()">
+          <svg width="18" height="18" viewBox="0 0 18 18"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 01-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/><path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z" fill="#34A853"/><path d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/></svg><!-- AUDIT-EXEMPT-LINE: logo oficial de Google (marca externa, mismos términos que WhatsApp/Facebook) -->
+          Continuar con Google
+        </button>
+
+        <div class="bk-faceid">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a9 9 0 01-9 9m0 0a9 9 0 01-9-9 9 9 0 0118 0z"/></svg>
+          Face ID disponible tras el primer inicio de sesión
+        </div>
+      </form>
+
+      <!-- SIGNUP -->
+      <form id="form-signup" style="display:none" onsubmit="event.preventDefault();doSignup()">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="bk-field" style="margin-bottom:0">
+            <label for="s-nombre">Nombre(s)</label>
+            <input class="bk-input" type="text" id="s-nombre" placeholder="Salvador" autocomplete="given-name"/>
+          </div>
+          <div class="bk-field" style="margin-bottom:0">
+            <label for="s-apellidos">Apellidos</label>
+            <input class="bk-input" type="text" id="s-apellidos" placeholder="Bolaños" autocomplete="family-name"/>
+          </div>
+        </div>
+        <div class="bk-field" style="margin-top:14px">
+          <label for="s-telefono">Teléfono (opcional)</label>
+          <input class="bk-input" type="tel" id="s-telefono" placeholder="443 123 4567" autocomplete="tel"/>
+        </div>
+        <div class="bk-field">
+          <label for="s-email">Correo electrónico</label>
+          <input class="bk-input" type="email" id="s-email" placeholder="tu@correo.com" autocomplete="email"/>
+        </div>
+        <div class="bk-field">
+          <label for="s-pass">Contraseña</label>
+          <input class="bk-input" type="password" id="s-pass" placeholder="Mínimo 8 caracteres" autocomplete="new-password"/>
+        </div>
+        <div class="bk-field">
+          <label for="s-pass2">Confirmar contraseña</label>
+          <input class="bk-input" type="password" id="s-pass2" placeholder="Repite la contraseña"/>
+        </div>
+
+        <label class="bk-legal-check">
+          <input type="checkbox" id="s-legal"/>
+          <span>He leído y acepto los <a href="legal.html" target="_blank" rel="noopener">Términos</a>, el <a href="legal.html" target="_blank" rel="noopener">Contrato de suscripción</a> y el <a href="legal.html#privacidad" target="_blank" rel="noopener">Aviso de Privacidad</a> de Broquer®.</span>
+        </label>
+
+        <button type="submit" class="bk-submit" id="btn-signup">Crear cuenta</button>
+
+        <button type="button" class="bk-oauth" onclick="doGoogle()" style="margin-top:10px">
+          <svg width="18" height="18" viewBox="0 0 18 18"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 01-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/><path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z" fill="#34A853"/><path d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/></svg><!-- AUDIT-EXEMPT-LINE: logo oficial de Google (marca externa, mismos términos que WhatsApp/Facebook) -->
+          Registrarse con Google
+        </button>
+      </form>
+
+      <div class="bk-legal">
+        Al continuar aceptas nuestros
+        <a href="legal.html" target="_blank" rel="noopener">Términos</a> y el
+        <a href="legal.html#privacidad" target="_blank" rel="noopener">Aviso de Privacidad</a>.
+      </div>
+
+      <div class="bk-meta"><!-- AUDIT-EXEMPT-LINE: insignia oficial de Meta (marca externa) -->
+        <img src="meta-tech-provider.png" alt="Meta Tech Provider"/>
+      </div>
+
+      <div class="bk-foot">Broquer 2026 — Para Sharks inmobiliarios</div>
+    </div>
+  </main>
+
+</div>
+
+<script>
+/* ════════════════════════════════════════════════
+   Auth logic — preserved from original (Supabase).
+   ════════════════════════════════════════════════ */
+const SB_URL = 'https://urtgysmtnvoqaljuhntz.supabase.co';
+const SB_KEY = 'sb_publishable_EVGLfmHVorBpQQWAh-vypA_hANNk_-i';
+
+// Llamadas a Supabase auth con manejo robusto de errores de red.
+// Siempre devuelve un objeto; nunca lanza. Si la red falla, devuelve
+// { error: 'network', error_description: 'No hay conexión...' }.
+async function sbAuth(path, body){
+  try {
+    const r = await fetch(`${SB_URL}/auth/v1/${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SB_KEY },
+      body: JSON.stringify(body)
+    });
+    let data;
+    try { data = await r.json(); }
+    catch(_) { data = { error: 'invalid_response' }; }
+    // Adjuntar el http status para que las funciones llamantes puedan
+    // distinguir códigos (p.ej. 422 invalid_credentials vs 429 rate limit).
+    if (data && typeof data === 'object') data.__status = r.status;
+    return data || {};
+  } catch (e) {
+    return { error: 'network', error_description: 'Sin conexión. Revisa tu internet e intenta de nuevo.' };
+  }
+}
+
+// Traduce mensajes técnicos de Supabase a español sin jerga.
+function spanishAuthError(data){
+  const raw = (data && (data.error_description || data.msg || data.error || '')).toString().toLowerCase();
+  if(!raw) return 'No se pudo completar. Intenta de nuevo.';
+  if(raw.includes('invalid login') || raw.includes('invalid credentials') || raw.includes('email not confirmed'))
+    return 'Correo o contraseña incorrectos.';
+  if(raw.includes('email not confirmed'))
+    return 'Debes confirmar tu correo antes de iniciar sesión.';
+  if(raw.includes('user already registered') || raw.includes('already registered') || raw.includes('duplicate'))
+    return 'Ya existe una cuenta con ese correo. Inicia sesión o usa "¿Olvidaste tu contraseña?".';
+  if(raw.includes('rate limit') || raw.includes('too many'))
+    return 'Demasiados intentos. Espera unos minutos antes de volver a intentar.';
+  if(raw.includes('weak') || raw.includes('password should'))
+    return 'La contraseña es demasiado débil. Usa al menos 8 caracteres con letras y números.';
+  if(raw.includes('invalid email') || raw.includes('email address'))
+    return 'El correo electrónico no es válido.';
+  if(raw === 'network')
+    return data.error_description || 'Sin conexión.';
+  if(raw === 'invalid_response')
+    return 'Respuesta inesperada del servidor. Intenta de nuevo.';
+  // Fallback: muestra el original (algunos casos raros)
+  return data.error_description || data.msg || data.error || 'Error desconocido.';
+}
+
+function showMsg(text, type='err'){
+  const el = document.getElementById('msg');
+  el.textContent = text;
+  el.className = `bk-msg is-${type}`;
+}
+function clearMsg(){ document.getElementById('msg').className = 'bk-msg'; }
+
+// Validación básica para campos
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function isValidEmail(s){ return EMAIL_RE.test(String(s||'').trim()); }
+// Teléfono mexicano: 10 dígitos numéricos (se permiten separadores en captura).
+function isValidPhoneMx(s){
+  const digits = String(s||'').replace(/\D/g, '');
+  return digits.length === 10;
+}
+
+function setTab(tab){
+  document.getElementById('seg-login').classList.toggle('is-active', tab==='login');
+  document.getElementById('seg-signup').classList.toggle('is-active', tab==='signup');
+  document.getElementById('form-login').style.display  = tab==='login'  ? '' : 'none';
+  document.getElementById('form-signup').style.display = tab==='signup' ? '' : 'none';
+  document.getElementById('form-title').textContent = tab==='login' ? 'Bienvenido' : 'Crea tu cuenta';
+  document.getElementById('form-sub').textContent   = tab==='login'
+    ? 'Inicia sesión para continuar a tu cuenta.'
+    : 'Tu sistema operativo inmobiliario, en minutos.';
+  clearMsg();
+}
+
+function setLoading(btnId, loading){
+  const btn = document.getElementById(btnId);
+  if(loading){ btn.disabled = true; btn.innerHTML = '<span class="bk-spin"></span>'; }
+  else { btn.disabled = false; btn.textContent = btnId==='btn-login' ? 'Continuar' : 'Crear cuenta'; }
+}
+
+async function doLogin(){
+  clearMsg();
+  const email = document.getElementById('l-email').value.trim().toLowerCase();
+  const pass  = document.getElementById('l-pass').value;
+  if(!email || !pass){ showMsg('Ingresa tu correo y contraseña.'); return; }
+  if(!isValidEmail(email)){ showMsg('El correo electrónico no es válido.'); return; }
+
+  setLoading('btn-login', true);
+  const data = await sbAuth('token?grant_type=password', { email, password: pass });
+
+  // Manejo de error: NO rehabilitar el botón si hay éxito (el redirect lo
+  // hace todo). Solo lo rehabilitamos en caso de error para que el usuario
+  // pueda reintentar.
+  if(!data || data.error || !data.access_token){
+    setLoading('btn-login', false);
+    showMsg(spanishAuthError(data));
+    return;
+  }
+
+  // Guarda sesión y redirige. No rehabilitamos el botón porque la página
+  // está a punto de cambiar (evita doble-click).
+  try {
+    localStorage.setItem('sb_token', data.access_token);
+    if(data.refresh_token) localStorage.setItem('sb_refresh', data.refresh_token);
+    localStorage.setItem('sb_user', JSON.stringify(data.user || {}));
+    sessionStorage.setItem('sb_token', data.access_token);
+    sessionStorage.setItem('sb_user', JSON.stringify(data.user || {}));
+    localStorage.setItem('sesion_activa', 'true');
+  } catch(_){ /* localStorage puede estar bloqueado en modo privado */ }
+
+  await checkProfileAndRedirect(data.access_token, data.user || {});
+}
+
+// Guarda nombre + teléfono en la tabla `usuarios`. Devuelve true si OK.
+// Se usa tras signup con token (caso ideal) y tras el callback de email
+// confirmation (caso fallback) para no pedir los mismos datos dos veces.
+async function persistProfile(token, userId, nombreCompleto, telefono){
+  if(!token || !userId) return false;
+  try {
+    // PATCH primero (la fila la suele crear el trigger SQL de Supabase)
+    let r = await fetch(`${SB_URL}/rest/v1/usuarios?id=eq.${userId}`, {
+      method: 'PATCH',
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal',
+      },
+      body: JSON.stringify({ nombre: nombreCompleto, telefono }),
+    });
+    if(r.ok) return true;
+    // Fallback: upsert si la fila aún no existe
+    let raw = localStorage.getItem('sb_user') || sessionStorage.getItem('sb_user') || '{}';
+    if (raw === 'undefined' || raw === 'null') raw = '{}';
+    let user = {};
+    try { user = JSON.parse(raw) || {}; } catch(_) {}
+    const email = user.email || '';
+    r = await fetch(`${SB_URL}/rest/v1/usuarios`, {
+      method: 'POST',
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates,return=minimal',
+      },
+      body: JSON.stringify({ id: userId, email, nombre: nombreCompleto, telefono }),
+    });
+    return r.ok;
+  } catch(e){
+    console.error('persistProfile failed', e);
+    return false;
+  }
+}
+
+async function doSignup(){
+  clearMsg();
+  const nombre    = document.getElementById('s-nombre').value.trim();
+  const apellidos = document.getElementById('s-apellidos').value.trim();
+  const telefono  = document.getElementById('s-telefono').value.trim();
+  const email     = document.getElementById('s-email').value.trim().toLowerCase();
+  const pass      = document.getElementById('s-pass').value;
+  const pass2     = document.getElementById('s-pass2').value;
+  const legal     = document.getElementById('s-legal').checked;
+
+  // Validación granular con mensajes específicos
+  if(!nombre)      { showMsg('Ingresa tu nombre.'); return; }
+  if(!apellidos)   { showMsg('Ingresa tus apellidos.'); return; }
+  if(telefono && !isValidPhoneMx(telefono)) { showMsg('El teléfono debe tener 10 dígitos (Lada + número).'); return; }
+  if(!email)       { showMsg('Ingresa tu correo electrónico.'); return; }
+  if(!isValidEmail(email)) { showMsg('El correo electrónico no es válido.'); return; }
+  if(!pass || !pass2) { showMsg('Ingresa tu contraseña dos veces.'); return; }
+  if(pass !== pass2) { showMsg('Las contraseñas no coinciden.'); return; }
+  if(pass.length < 8){ showMsg('La contraseña debe tener al menos 8 caracteres.'); return; }
+  if(!legal){ showMsg('Debes aceptar los Términos y el Aviso de Privacidad para continuar.'); return; }
+
+  setLoading('btn-signup', true);
+  const data = await sbAuth('signup', { email, password: pass });
+
+  // ── Bug crítico de Supabase: si el correo YA está registrado, el endpoint
+  // /auth/v1/signup NO devuelve `error`. Devuelve un objeto con un usuario
+  // pero con `identities: []` y `email_confirmed_at: null`. Lo detectamos
+  // explícitamente para avisarle al usuario que ya tiene cuenta.
+  const idts = data && data.user && Array.isArray(data.user.identities) ? data.user.identities : null;
+  if (data && data.user && idts !== null && idts.length === 0){
+    setLoading('btn-signup', false);
+    showMsg('Ya existe una cuenta con ese correo. Inicia sesión o usa "¿Olvidaste tu contraseña?".');
+    // Mover al tab de login y pre-llenar el correo para acelerar el flujo
+    setTab('login');
+    const lEmail = document.getElementById('l-email');
+    if(lEmail) lEmail.value = email;
+    return;
+  }
+
+  if(!data || data.error){
+    setLoading('btn-signup', false);
+    showMsg(spanishAuthError(data));
+    return;
+  }
+
+  const nombreCompleto = `${nombre} ${apellidos}`.trim();
+  const userId = data.user?.id || data.id || null;
+  const token  = data.access_token || data.session?.access_token || '';
+
+  if(!userId){
+    setLoading('btn-signup', false);
+    showMsg('No se pudo crear la cuenta. Intenta de nuevo en unos minutos.');
+    return;
+  }
+
+  // Caso ideal: Supabase devolvió token (sin email confirmation pendiente).
+  // Guardamos perfil de inmediato y entramos directo a la app, sin segunda pantalla.
+  if(token){
+    try {
+      localStorage.setItem('sb_token', token);
+      if(data.refresh_token) localStorage.setItem('sb_refresh', data.refresh_token);
+      localStorage.setItem('sb_user', JSON.stringify(data.user || data));
+      sessionStorage.setItem('sb_token', token);
+      sessionStorage.setItem('sb_user', JSON.stringify(data.user || data));
+      localStorage.setItem('sesion_activa', 'true');
+    } catch(_){}
+    showMsg('Cuenta creada. Entrando…', 'ok');
+    await persistProfile(token, userId, nombreCompleto, telefono);
+    // NO rehabilitamos el botón (la página va a recargar).
+    window.location.href = 'index.html';
+    return;
+  }
+
+  // Caso email-confirmation: guardamos los datos para completar el perfil
+  // automáticamente cuando el usuario regrese desde el correo.
+  try {
+    localStorage.setItem('pending_profile', JSON.stringify({ nombre: nombreCompleto, telefono }));
+  } catch(_) {}
+  setLoading('btn-signup', false);
+  showMsg('Te enviamos un correo de confirmación a ' + email + '. Al confirmar entrarás directo a Broquer.', 'ok');
+}
+
+async function sha256Base64Url(input){
+  const enc = new TextEncoder().encode(input);
+  const digest = await crypto.subtle.digest('SHA-256', enc);
+  return btoa(String.fromCharCode(...new Uint8Array(digest)))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function randomVerifier(){
+  const arr = new Uint8Array(64);
+  crypto.getRandomValues(arr);
+  return btoa(String.fromCharCode(...arr))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+async function doGoogle(){
+  // Supabase OAuth con PKCE. El verifier se guarda en localStorage (más robusto
+  // que sessionStorage en flujos donde el navegador puede recrear contextos)
+  // con marca de tiempo para limpiar verificadores viejos.
+  const redirectTo = location.origin + location.pathname;
+  const verifier = randomVerifier();
+  try {
+    localStorage.setItem('sb_pkce_verifier', verifier);
+    localStorage.setItem('sb_pkce_ts', String(Date.now()));
+  } catch(_) {}
+  // También en sessionStorage como respaldo.
+  try { sessionStorage.setItem('sb_pkce_verifier', verifier); } catch(_) {}
+  const challenge = await sha256Base64Url(verifier);
+  const url = new URL(`${SB_URL}/auth/v1/authorize`);
+  url.searchParams.set('provider', 'google');
+  url.searchParams.set('redirect_to', redirectTo);
+  url.searchParams.set('code_challenge', challenge);
+  url.searchParams.set('code_challenge_method', 'S256');
+  // Algunas configuraciones de Supabase requieren el apikey en la URL de authorize.
+  url.searchParams.set('apikey', SB_KEY);
+  window.location.href = url.toString();
+}
+
+async function doForgot(){
+  clearMsg();
+  const email = document.getElementById('l-email').value.trim().toLowerCase();
+  if(!email){ showMsg('Ingresa tu correo primero, luego presiona "¿Olvidaste tu contraseña?".'); return; }
+  if(!isValidEmail(email)){ showMsg('El correo electrónico no es válido.'); return; }
+  const data = await sbAuth('recover', {
+    email,
+    // Para que el botón del correo lleve al usuario a la página de reseteo
+    // y no a login.html (donde no hay formulario para cambiar la contraseña).
+    redirect_to: `${window.location.origin}/reset-password.html`
+  });
+  // Por privacidad, NO revelamos si el correo existe o no — siempre
+  // mostramos el mismo mensaje genérico (excepto en rate limit).
+  if(data && data.error){
+    const raw = (data.error_description || data.error || '').toString().toLowerCase();
+    if(raw.includes('rate limit') || raw.includes('too many')){
+      showMsg('Demasiados intentos. Espera unos minutos antes de volver a intentar.');
+      return;
+    }
+    if(raw === 'network'){
+      showMsg(data.error_description || 'Sin conexión.');
+      return;
+    }
+  }
+  showMsg('Si la cuenta existe, te enviamos un enlace para restablecer tu contraseña. Revisa tu correo.', 'ok');
+}
+
+async function checkProfileAndRedirect(token, user){
+  // Recupera nombre/teléfono pendientes guardados en doSignup (caso email-
+  // confirmation). Si existen, los aplica para evitar la 2ª pantalla.
+  function _pendingProfile(){
+    try {
+      const raw = localStorage.getItem('pending_profile');
+      if(!raw) return null;
+      const p = JSON.parse(raw);
+      if(p && p.nombre) return p;
+    } catch(_) {}
+    return null;
+  }
+
+  async function _completarConPending(){
+    const pend = _pendingProfile();
+    if(!pend) return false;
+    const ok = await persistProfile(token, user.id, pend.nombre, pend.telefono || '');
+    if(ok){
+      try { localStorage.removeItem('pending_profile'); } catch(_) {}
+    }
+    return ok;
+  }
+
+  // Consulta el perfil con reintentos. Devuelve uno de tres estados:
+  //   'ok'            -> el servidor respondió 200 (incluye tieneNombre)
+  //   'expirado'      -> 401: la sesión ya no es válida
+  //   'indeterminado' -> no se pudo verificar (timeout / 5xx / red caída)
+  // La distinción es CLAVE: un error al *leer* el perfil NO es prueba de que
+  // el perfil no exista. Antes el código asumía "sin perfil" ante cualquier
+  // fallo y mandaba al usuario a registro.html — por eso un agente viejo veía
+  // la pantalla de "Completa tu perfil" cuando la base de datos estaba
+  // momentáneamente saturada, y volvía a la normalidad al ceder la carga.
+  async function _consultarPerfil(){
+    for (let intento = 0; intento < 3; intento++){
+      try {
+        const r = await fetch(`${SB_URL}/rest/v1/usuarios?id=eq.${user.id}&select=nombre,telefono`, {
+          headers:{ 'apikey':SB_KEY, 'Authorization':`Bearer ${token}` }
+        });
+        if (r.status === 401) return { estado:'expirado' };
+        if (r.ok) {
+          const data = await r.json().catch(() => null);
+          const tieneNombre = Array.isArray(data) && data.length && !!data[0].nombre;
+          return { estado:'ok', tieneNombre };
+        }
+        // 5xx u otro error de servidor: caemos al reintento.
+      } catch(_) {
+        // Red caída / timeout: caemos al reintento.
+      }
+      if (intento < 2) {
+        await new Promise(res => setTimeout(res, 800 * (intento + 1)));
+      }
+    }
+    return { estado:'indeterminado' };
+  }
+
+  const res = await _consultarPerfil();
+
+  if (res.estado === 'expirado') {
+    // Token expirado o revocado: limpiar sesión y dejar al usuario en login.
+    try {
+      localStorage.removeItem('sb_token');
+      localStorage.removeItem('sb_refresh');
+      localStorage.removeItem('sb_user');
+      sessionStorage.removeItem('sb_token');
+      sessionStorage.removeItem('sb_user');
+    } catch(_){}
+    showMsg('Tu sesión expiró. Inicia sesión de nuevo.', 'ok');
+    return;
+  }
+
+  if (res.estado === 'ok') {
+    if (res.tieneNombre) { window.location.href = 'index.html'; return; }
+    // El servidor confirmó (200) que NO hay nombre: usuario realmente nuevo.
+    // Caso típico tras email-confirmation: completamos con los datos del signup.
+    if (await _completarConPending()) { window.location.href = 'index.html'; return; }
+    // OAuth nuevo o usuario sin pending: registro.html.
+    window.location.href = 'registro.html';
+    return;
+  }
+
+  // estado === 'indeterminado': la base de datos no respondió con claridad
+  // (saturación momentánea, timeout, 5xx). NUNCA asumimos perfil vacío: un
+  // usuario ya autenticado es casi siempre un usuario existente. Fail-safe:
+  // lo dejamos entrar a la app (index.html lee el nombre cuando la base se
+  // recupera) en lugar de mandarlo a la pantalla de registro.
+  if (await _completarConPending()) { window.location.href = 'index.html'; return; }
+  window.location.href = 'index.html';
+}
+
+/* Splash */
+setTimeout(() => {
+  const s = document.getElementById('splash');
+  if (!s) return;
+  s.style.opacity = '0';
+  setTimeout(() => s.remove(), 600);
+}, 800);
+
+/* OAuth/email-confirmation callback handling */
+(async () => {
+  // Helper para limpiar tokens stale si la sesión queda inválida.
+  function _clearSession(){
+    try {
+      localStorage.removeItem('sb_token');
+      localStorage.removeItem('sb_refresh');
+      localStorage.removeItem('sb_user');
+      sessionStorage.removeItem('sb_token');
+      sessionStorage.removeItem('sb_user');
+    } catch(_){}
+  }
+
+  const urlParams = new URLSearchParams(location.search);
+  const hash = location.hash || '';
+  const hashParams = new URLSearchParams(hash.startsWith('#') ? hash.slice(1) : hash);
+
+  // Si el correo de recovery llegó aquí (por cualquier razón), no
+  // queremos loguear al usuario: lo mandamos a reset-password.html
+  // conservando el token para que pueda cambiar su contraseña.
+  const recoveryType = urlParams.get('type') === 'recovery' || hashParams.get('type') === 'recovery';
+  const looksLikeRecovery = recoveryType
+    || urlParams.get('token_hash')
+    || (hashParams.get('access_token') && hashParams.get('type') === 'recovery');
+  if (looksLikeRecovery) {
+    const target = 'reset-password.html'
+                 + (location.search || '')
+                 + (location.hash || '');
+    location.replace(target);
+    return;
+  }
+
+  // Si volvieron al login con confirmación de cambio de contraseña.
+  if (urlParams.get('pwd') === 'ok') {
+    showMsg('Contraseña actualizada. Inicia sesión con tu nueva contraseña.', 'ok');
+    history.replaceState(null, '', location.pathname);
+  }
+
+  const hasOauthInUrl = /[?&]code=/.test(location.search)
+                     || /[?&]error/.test(location.search)
+                     || /access_token=/.test(hash)
+                     || /[?&#]error/.test(hash);
+
+  // Caso 1: error de Supabase en la URL (de OAuth o de magic link)
+  const oauthErrQs = urlParams.get('error') || urlParams.get('error_description');
+  const oauthErrHash = hashParams.get('error') || hashParams.get('error_description');
+  if(oauthErrQs || oauthErrHash){
+    const desc = urlParams.get('error_description') || hashParams.get('error_description')
+              || urlParams.get('error') || hashParams.get('error') || 'Error de autenticación.';
+    showMsg(decodeURIComponent(desc).replace(/\+/g,' '));
+    history.replaceState(null, '', location.pathname);
+    return;
+  }
+
+  // Caso 2: PKCE callback (Google OAuth con ?code=…)
+  const oauthCode = urlParams.get('code');
+  if(oauthCode){
+    showMsg('Completando inicio con Google…', 'ok');
+    const verifier = localStorage.getItem('sb_pkce_verifier') || sessionStorage.getItem('sb_pkce_verifier');
+    if(!verifier){
+      showMsg('No se pudo completar Google: el navegador perdió el verificador de seguridad. Intenta de nuevo.');
+      history.replaceState(null, '', location.pathname);
+      return;
+    }
+    try {
+      const r = await fetch(`${SB_URL}/auth/v1/token?grant_type=pkce`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json','apikey':SB_KEY},
+        body: JSON.stringify({ auth_code: oauthCode, code_verifier: verifier })
+      });
+      const d = await r.json().catch(() => ({}));
+      try { localStorage.removeItem('sb_pkce_verifier'); localStorage.removeItem('sb_pkce_ts'); } catch(_){}
+      try { sessionStorage.removeItem('sb_pkce_verifier'); } catch(_){}
+
+      if(!r.ok || d.error || !d.access_token){
+        showMsg(spanishAuthError(d) || ('Error ' + r.status + ' al intercambiar el código de Google.'));
+        history.replaceState(null, '', location.pathname);
+        return;
+      }
+      try {
+        localStorage.setItem('sb_token', d.access_token);
+        if(d.refresh_token) localStorage.setItem('sb_refresh', d.refresh_token);
+        localStorage.setItem('sb_user', JSON.stringify(d.user || {}));
+        sessionStorage.setItem('sb_token', d.access_token);
+        sessionStorage.setItem('sb_user', JSON.stringify(d.user || {}));
+        localStorage.setItem('sesion_activa', 'true');
+      } catch(_){}
+      history.replaceState(null, '', location.pathname);
+      await checkProfileAndRedirect(d.access_token, d.user || {});
+      return;
+    } catch (err) {
+      console.error('PKCE exchange failed', err);
+      showMsg('No se pudo completar Google: ' + (err.message || 'error de red'));
+      history.replaceState(null, '', location.pathname);
+      return;
+    }
+  }
+
+  // Caso 3: implicit-flow / email-confirmation con #access_token=…
+  if(hash.includes('access_token=') && hashParams.get('access_token')){
+    const cbToken   = hashParams.get('access_token');
+    const cbRefresh = hashParams.get('refresh_token');
+    try {
+      const r = await fetch(`${SB_URL}/auth/v1/user`, {
+        headers:{ 'apikey':SB_KEY, 'Authorization':`Bearer ${cbToken}` }
+      });
+      if(!r.ok){
+        showMsg('No se pudo validar la sesión. Inicia sesión de nuevo.');
+        history.replaceState(null, '', location.pathname);
+        return;
+      }
+      const user = await r.json().catch(() => ({}));
+      try {
+        localStorage.setItem('sb_token', cbToken);
+        if(cbRefresh) localStorage.setItem('sb_refresh', cbRefresh);
+        localStorage.setItem('sb_user', JSON.stringify(user));
+        sessionStorage.setItem('sb_token', cbToken);
+        sessionStorage.setItem('sb_user', JSON.stringify(user));
+        localStorage.setItem('sesion_activa', 'true');
+      } catch(_){}
+      history.replaceState(null, '', location.pathname);
+      await checkProfileAndRedirect(cbToken, user);
+      return;
+    } catch(err){
+      console.error('hash-token exchange failed', err);
+      showMsg('Sin conexión. Intenta de nuevo en unos segundos.');
+      history.replaceState(null, '', location.pathname);
+      return;
+    }
+  }
+
+  // Caso 4: mensaje informativo cuando vuelven de confirmar correo (sin sesión)
+  if(!hasOauthInUrl && (urlParams.get('type') === 'signup' || urlParams.get('confirmation') === 'true')){
+    showMsg('Correo confirmado. Ahora inicia sesión con tus datos.', 'ok');
+    setTab('login');
+    return;
+  }
+
+  // Caso 5 (sin OAuth en URL): intentar reusar sesión existente o refrescar.
+  let token = localStorage.getItem('sb_token') || sessionStorage.getItem('sb_token');
+  const refresh = localStorage.getItem('sb_refresh');
+  if(!token && refresh){
+    try {
+      const r = await fetch(`${SB_URL}/auth/v1/token?grant_type=refresh_token`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json','apikey':SB_KEY},
+        body: JSON.stringify({ refresh_token: refresh })
+      });
+      const d = await r.json().catch(() => ({}));
+      if(r.ok && d.access_token){
+        token = d.access_token;
+        try {
+          localStorage.setItem('sb_token', d.access_token);
+          if(d.refresh_token) localStorage.setItem('sb_refresh', d.refresh_token);
+          localStorage.setItem('sb_user', JSON.stringify(d.user || {}));
+          sessionStorage.setItem('sb_token', d.access_token);
+          sessionStorage.setItem('sb_user', JSON.stringify(d.user || {}));
+        } catch(_){}
+      } else {
+        // Refresh token invalid/revoked — limpiar para no caer en loops.
+        _clearSession();
+        token = null;
+      }
+    } catch(_){
+      // Red caída — dejar al usuario en login.html sin redirigir.
+      token = null;
+    }
+  }
+  if(token){
+    let raw = localStorage.getItem('sb_user') || sessionStorage.getItem('sb_user') || '{}';
+    if (raw === 'undefined' || raw === 'null') raw = '{}';
+    let user = {};
+    try { user = JSON.parse(raw) || {}; } catch (e) { user = {}; }
+    if(user.id){
+      await checkProfileAndRedirect(token, user);
+      return;
+    }
+  }
+})();
+
+/* Enter para submit en cualquier campo del form correspondiente */
+document.getElementById('form-login').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); doLogin(); }
+});
+document.getElementById('form-signup').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); doSignup(); }
+});
+
+/* Pasar email a minúsculas al perder foco (mejor UX que normalizar al submit) */
+['l-email','s-email'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('blur', () => { el.value = el.value.trim().toLowerCase(); });
+});
+
+/* Fallback: si por alguna razón el splash quedó visible (red caída, IIFE que
+   crasheó, etc.) lo quitamos al cargar el DOM completamente. */
+window.addEventListener('load', () => {
+  const s = document.getElementById('splash');
+  if (s && s.parentNode) { s.style.opacity = '0'; setTimeout(() => s.remove(), 400); }
+});
+</script>
+
+<script src="capacitor-bridge.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>El primer AI Real Estate Operating System creado por agentes inmobiliarios para agentes inmobiliarios</title>
+<meta name="description" content="Somos un AI Real Estate Operating System (REOS): CRM inmobiliario, contratos, estimaciones de valor, cálculos de ISR, Facebook Ads, edición de imágenes y el mejor y más inteligente asistente: Broq."/>
+<link rel="icon" type="image/png" href="isotipo-black.png"/>
+<link rel="apple-touch-icon" href="isotipo-black.png"/>
+<meta name="theme-color" content="#FFFFFF"/><!-- AUDIT-EXEMPT-LINE: meta no acepta var(); espejo de --bone -->
+<link rel="stylesheet" href="brokr-theme.css"/>
+<style>
+/* ════════════════════════════════════════════════════════════
+   BROQUER — Landing comercial · Edición "Design System 2026"
+   Blanco dominante · Azul Broquer var(--sky-blue) = acción
+   Gris 900 var(--ink) = tinta · Manrope única.
+   ════════════════════════════════════════════════════════════ */
+html { scroll-behavior: smooth; }
+html, body { background: var(--bone); min-height: 100%; }
+body { overflow-y: auto; color: var(--ink); font-family: var(--font-sans); letter-spacing: -0.01em; }
+
+.ld-wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+@media (max-width: 720px) { .ld-wrap { padding: 0 20px; } }
+
+/* ── Top nav (blanca, sticky) ───────────────────────────────── */
+.ld-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bone);
+  border-bottom: 1px solid var(--line);
+}
+.ld-nav__in {
+  max-width: 1180px; margin: 0 auto; padding: 0 32px;
+  height: 72px; display: flex; align-items: center; gap: 32px;
+}
+.ld-nav__logo img { height: 34px; width: auto; display: block; }
+.ld-nav__links { display: flex; gap: 28px; flex: 1; }
+.ld-nav__links a {
+  color: var(--ink-3); text-decoration: none;
+  font-size: var(--fs-sm); font-weight: 600; transition: color var(--dur) var(--ease);
+}
+.ld-nav__links a:hover { color: var(--ink); }
+.ld-nav__cta { display: flex; gap: 12px; align-items: center; }
+
+/* Botones del sistema */
+.ld-btn-blue {
+  background: var(--sky-blue); color: #fff; text-decoration: none;
+  font-size: var(--fs-sm); font-weight: 700; padding: 10px 18px;
+  border-radius: var(--r-sm); transition: background var(--dur) var(--ease);
+  display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer;
+  font-family: inherit;
+}
+.ld-btn-blue:hover { background: var(--sky-blue-press); }
+.ld-btn-ghost {
+  color: var(--ink); text-decoration: none; font-size: var(--fs-sm); font-weight: 600;
+  padding: 10px 14px; border-radius: var(--r-sm);
+  transition: background var(--dur) var(--ease);
+}
+.ld-btn-ghost:hover { background: var(--paper); }
+.ld-btn-outline {
+  color: var(--sky-blue); text-decoration: none; font-size: var(--fs-sm); font-weight: 700;
+  padding: 10px 18px; border: 1px solid var(--sky-blue); border-radius: var(--r-sm);
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: background var(--dur) var(--ease);
+}
+.ld-btn-outline:hover { background: var(--paper); }
+@media (max-width: 900px) { .ld-nav__links { display: none; } }
+@media (max-width: 460px) { .ld-nav__in { gap: 12px; padding: 0 20px; } .ld-nav__logo img { height: 28px; } }
+
+/* ── Hero (blanco, con degradado azul muy sutil) ────────────── */
+.ld-hero {
+  background: linear-gradient(180deg, var(--bone) 0%, var(--paper) 100%);
+  position: relative; overflow: hidden;
+  padding: 88px 0 80px;
+  border-bottom: 1px solid var(--line);
+}
+.ld-hero__in { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+@media (max-width: 980px) { .ld-hero__in { grid-template-columns: 1fr; gap: 40px; } .ld-hero { padding: 56px 0 52px; } }
+.ld-hero__eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: var(--fs-label-3); font-weight: 700; letter-spacing: 0.02em;
+  color: var(--sky-blue); background: var(--forest-soft);
+  padding: 6px 12px; border-radius: var(--r-pill); margin-bottom: 22px;
+}
+.ld-hero h1 {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(36px, 4.6vw, 54px); line-height: 1.06; letter-spacing: -0.035em;
+  color: var(--ink); margin-bottom: 20px;
+}
+.ld-hero h1 em { font-style: normal; color: var(--sky-blue); }
+.ld-hero__sub { font-size: var(--fs-body-lg); line-height: 1.6; color: var(--ink-3); max-width: 520px; margin-bottom: 30px; }
+.ld-hero__sub strong { color: var(--ink); font-weight: 700; }
+.ld-hero__ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.ld-hero__ctas .ld-btn-blue,
+.ld-hero__ctas .ld-btn-outline { font-size: var(--fs-body); padding: 14px 24px; }
+
+/* Fila de confianza bajo los CTA */
+.ld-trust { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 26px; }
+.ld-trust span {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: var(--fs-sm); color: var(--ink-3);
+}
+.ld-trust svg { color: var(--sky-blue); flex-shrink: 0; }
+
+/* Marco de producto */
+.ld-hero__media {
+  border-radius: var(--r-lg); overflow: hidden;
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-xl);
+  background: var(--bone);
+}
+.ld-hero__bar {
+  display: flex; align-items: center; gap: 6px;
+  padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--bone);
+}
+.ld-hero__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--mute-3); display: block; }
+.ld-hero__url {
+  margin-left: 10px; flex: 1; height: 26px; border-radius: var(--r-pill);
+  background: var(--paper); display: flex; align-items: center; padding: 0 12px;
+  font-size: var(--fs-caption); color: var(--ink-3);
+}
+.ld-hero__media video, .ld-hero__media img { width: 100%; height: auto; display: block; }
+
+/* Banda de métricas */
+.ld-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  max-width: 1180px; margin: 64px auto 0; padding: 36px 32px 0;
+  border-top: 1px solid var(--line-2);
+}
+.ld-stat .v { font-family: var(--font-display); font-size: var(--fs-display); font-weight: 800; letter-spacing: -0.04em; color: var(--ink); line-height: 1; }
+.ld-stat .l { font-size: var(--fs-sm); color: var(--ink-3); margin-top: 8px; }
+@media (max-width: 620px) { .ld-stats { grid-template-columns: 1fr 1fr; padding: 28px 20px 0; margin-top: 44px; } }
+
+/* ── Encabezados de sección ─────────────────────────────────── */
+.ld-sec { padding: 96px 0; }
+@media (max-width: 720px) { .ld-sec { padding: 64px 0; } }
+.ld-sec--alt { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ld-sec-head { max-width: 680px; margin-bottom: 48px; }
+.ld-sec-head .eyebrow {
+  font-size: var(--fs-label-3); letter-spacing: 0.02em;
+  color: var(--sky-blue); margin-bottom: 14px; font-weight: 700;
+}
+.ld-sec-head h2 {
+  font-family: var(--font-display); font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 800; letter-spacing: -0.035em; line-height: 1.12; color: var(--ink); margin-bottom: 14px;
+}
+.ld-sec-head h2 em { font-style: normal; color: var(--sky-blue); }
+.ld-sec-head p { font-size: var(--fs-body-lg); line-height: 1.6; color: var(--ink-3); }
+
+/* ── Módulos (cards con video) ──────────────────────────────── */
+.ld-mods { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+@media (max-width: 820px) { .ld-mods { grid-template-columns: 1fr; } }
+.ld-mod {
+  background: var(--bone); border: 1px solid var(--line-2); border-radius: var(--r-lg);
+  overflow: hidden; box-shadow: var(--shadow-xs);
+  display: flex; flex-direction: column;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.ld-mod:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--sky-blue); }
+.ld-mod__media { position: relative; aspect-ratio: 16 / 9; background: var(--paper); border-bottom: 1px solid var(--line); }
+.ld-mod__media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ld-mod__ph {
+  position: absolute; inset: 0; display: none;
+  flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: linear-gradient(160deg, var(--paper) 0%, var(--paper-2) 100%);
+  color: var(--ink-3);
+}
+.ld-mod__ph img { width: 40px; height: 40px; object-fit: contain; opacity: .9; }
+.ld-mod__ph span { font-size: var(--fs-label-3); letter-spacing: 0.02em; color: var(--ink-3); }
+.ld-mod.no-video .ld-mod__media video { display: none; }
+.ld-mod.no-video .ld-mod__ph { display: flex; }
+.ld-mod__body { padding: 24px 26px 28px; }
+.ld-mod__tag {
+  display: inline-flex; font-size: var(--fs-label-3); font-weight: 700;
+  letter-spacing: 0.02em; color: var(--sky-blue);
+  background: var(--forest-soft); padding: 5px 12px; border-radius: var(--r-pill); margin-bottom: 12px;
+}
+.ld-mod__tag.free { color: var(--success); background: var(--success-soft); }
+.ld-mod h3 { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 700; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 8px; }
+.ld-mod p { font-size: var(--fs-sm); line-height: 1.6; color: var(--ink-3); }
+
+/* Tarjeta destacada (CRM) — azul Broquer, ocupa las dos columnas */
+.ld-mod.is-primary {
+  grid-column: 1 / -1;
+  background: var(--sky-blue); border-color: transparent;
+  background-image: linear-gradient(120deg, var(--sky-blue) 0%, var(--sky-blue-press) 100%);
+  flex-direction: row;
+}
+@media (max-width: 820px) { .ld-mod.is-primary { flex-direction: column; } }
+.ld-mod.is-primary:hover { border-color: transparent; box-shadow: var(--shadow-lg); }
+.ld-mod.is-primary .ld-mod__media { width: 46%; aspect-ratio: auto; border-bottom: none; border-right: 1px solid rgba(255,255,255,.14); background: var(--sky-blue-press); }
+@media (max-width: 820px) { .ld-mod.is-primary .ld-mod__media { width: 100%; aspect-ratio: 16/9; border-right: none; } }
+.ld-mod.is-primary .ld-mod__ph { background: var(--sky-blue-press); color: rgba(255,255,255,.75); }
+.ld-mod.is-primary .ld-mod__ph span { color: rgba(255,255,255,.7); }
+.ld-mod.is-primary .ld-mod__body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 32px 36px; }
+.ld-mod.is-primary .ld-mod__tag.free { color: #fff; background: rgba(255,255,255,.18); }
+.ld-mod.is-primary h3 { color: #fff; font-size: var(--fs-h2); }
+.ld-mod.is-primary p { color: rgba(255,255,255,.88); font-size: var(--fs-body); }
+.ld-mod.is-primary .ld-mod__cta {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+  background: var(--bone); color: var(--sky-blue); font-weight: 700; font-size: var(--fs-sm);
+  padding: 12px 20px; border-radius: var(--r-sm); text-decoration: none; width: fit-content;
+  transition: transform var(--dur) var(--ease);
+}
+.ld-mod.is-primary .ld-mod__cta:hover { transform: translateX(2px); }
+
+/* ── Beneficios (tres columnas con icono) ───────────────────── */
+.ld-bens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+@media (max-width: 860px) { .ld-bens { grid-template-columns: 1fr; } }
+.ld-ben {
+  background: var(--bone); border: 1px solid var(--line-2); border-radius: var(--r-lg);
+  padding: 28px 26px; box-shadow: var(--shadow-xs);
+}
+.ld-ben__ico {
+  width: 44px; height: 44px; border-radius: var(--r-sm);
+  background: var(--forest-soft); color: var(--sky-blue);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+}
+.ld-ben h3 { font-family: var(--font-display); font-size: var(--fs-h5); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 8px; }
+.ld-ben p { font-size: var(--fs-sm); line-height: 1.6; color: var(--ink-3); }
+
+/* ── Nosotros ───────────────────────────────────────────────── */
+.ld-about { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+@media (max-width: 860px) { .ld-about { grid-template-columns: 1fr; gap: 32px; } }
+.ld-about__txt p { font-size: var(--fs-body); line-height: 1.75; color: var(--ink-3); margin-bottom: 18px; }
+.ld-about__txt p strong { color: var(--ink); }
+.ld-quote {
+  background: var(--ink); border-radius: var(--r-lg);
+  padding: 40px 36px; position: relative; overflow: hidden;
+}
+.ld-quote p {
+  color: #fff;
+  font-family: var(--font-display); font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 700; letter-spacing: -0.03em; line-height: 1.25; margin-bottom: 18px;
+}
+.ld-quote p em { font-style: normal; color: var(--sky-blue-on-dark); }
+.ld-quote .who { font-size: var(--fs-label-3); letter-spacing: 0.02em; color: rgba(255,255,255,.55); }
+
+/* ── Precios ────────────────────────────────────────────────── */
+.ld-planes {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-6); max-width: 940px; margin: 0 auto; align-items: start;
+}
+@media (max-width: 800px) { .ld-planes { grid-template-columns: 1fr; max-width: 480px; } }
+
+.ld-price {
+  max-width: 480px; margin: 0 auto; width: 100%;
+  background: var(--bone); border: 1px solid var(--line-2); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm); overflow: hidden;
+}
+.ld-price--destacado { border-color: var(--sky-blue); box-shadow: var(--shadow-lg); }
+.ld-price__head { padding: 30px 30px 26px; border-bottom: 1px solid var(--line); position: relative; }
+.ld-price__badge {
+  position: absolute; top: 22px; right: 26px;
+  font-size: var(--fs-label-3); font-weight: 700; color: var(--sky-blue);
+  background: var(--forest-soft); padding: 5px 12px; border-radius: var(--r-pill);
+}
+.ld-price__head .name { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 700; letter-spacing: -0.025em; color: var(--ink); }
+.ld-price__head .sub { font-size: var(--fs-sm); color: var(--ink-3); margin-top: 6px; }
+.ld-price__precio {
+  font-family: var(--font-display); font-size: var(--fs-display); font-weight: 800;
+  color: var(--ink); letter-spacing: -0.04em; margin-top: 18px; line-height: 1;
+}
+.ld-price__precio small { font-size: var(--fs-sm); font-weight: 600; color: var(--ink-3); letter-spacing: 0; margin-left: 6px; }
+.ld-price__body { padding: 26px 30px 30px; }
+.ld-price__list { list-style: none; margin: 0 0 26px; padding: 0; }
+.ld-price__list li {
+  font-size: var(--fs-sm); color: var(--ink-2); padding: 10px 0 10px 30px; position: relative;
+  line-height: 1.5;
+}
+.ld-price__list li::before {
+  content: ''; position: absolute; left: 0; top: 12px; width: 18px; height: 18px;
+  border-radius: 50%; background: var(--forest-soft);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563FF' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");/* AUDIT-EXEMPT-LINE: el hex va dentro de un data-URI SVG, espejo de --sky-blue */
+  background-size: 10px; background-position: center; background-repeat: no-repeat;
+}
+.ld-price__note { font-size: var(--fs-xs); color: var(--ink-3); margin-top: 14px; line-height: 1.5; text-align: center; }
+.ld-price__cta { width: 100%; justify-content: center; padding: 14px 22px; font-size: var(--fs-body); }
+
+/* ── Bloque oscuro (App Store) ──────────────────────────────── */
+.ld-appstore {
+  background: var(--ink); border-radius: var(--r-xl);
+  padding: 56px 44px; text-align: center; position: relative; overflow: hidden;
+}
+.ld-appstore__eyebrow { font-size: var(--fs-label-3); letter-spacing: 0.02em; color: var(--sky-blue-on-dark); margin-bottom: 16px; font-weight: 700; }
+.ld-appstore h2 { font-family: var(--font-display); font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.15; color: #fff; margin-bottom: 12px; }
+.ld-appstore p { font-size: var(--fs-body); color: rgba(255,255,255,.7); max-width: 460px; margin: 0 auto 28px; line-height: 1.6; }
+.ld-appstore__badge { display: inline-block; line-height: 0; }
+.ld-appstore__badge img { height: 54px; width: auto; display: block; }
+.ld-appstore__badge:hover { opacity: .92; }
+
+/* ── CTA final (azul principal) ─────────────────────────────── */
+.ld-final {
+  background: var(--sky-blue);
+  background-image: linear-gradient(120deg, var(--sky-blue) 0%, var(--sky-blue-press) 100%);
+  text-align: center; padding: 96px 0;
+}
+.ld-final h2 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; color: #fff; margin-bottom: 16px; }
+.ld-final p { font-size: var(--fs-body-lg); color: rgba(255,255,255,.85); margin-bottom: 32px; }
+.ld-btn-white {
+  background: var(--bone); color: var(--sky-blue); text-decoration: none;
+  font-size: var(--fs-body); font-weight: 700; padding: 15px 28px; border-radius: var(--r-sm);
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: transform var(--dur) var(--ease);
+}
+.ld-btn-white:hover { transform: translateY(-1px); }
+
+/* ── Footer (claro) ─────────────────────────────────────────── */
+.ld-foot { background: var(--bone); border-top: 1px solid var(--line); padding: 40px 0; }
+.ld-foot__in { max-width: 1180px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.ld-foot img { height: 30px; width: auto; display: block; }
+.ld-foot__links { display: flex; gap: 22px; flex-wrap: wrap; }
+.ld-foot__links a { color: var(--ink-3); text-decoration: none; font-size: var(--fs-sm); font-weight: 600; }
+.ld-foot__links a:hover { color: var(--sky-blue); }
+.ld-foot__copy { font-size: var(--fs-caption); color: var(--ink-3); }
+.ld-foot__badge { display: block; line-height: 0; }
+.ld-foot__badge img { height: 34px; width: auto; display: block; }
+.ld-foot__meta { display: block; line-height: 0; opacity: .55; transition: opacity var(--dur) var(--ease); }
+.ld-foot__meta:hover { opacity: .85; }
+.ld-foot__meta img { height: 24px; width: auto; display: block; }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────────────── -->
+<nav class="ld-nav">
+  <div class="ld-nav__in">
+    <a class="ld-nav__logo" href="landing.html" aria-label="Broquer">
+      <img src="logotipo-black.png" alt="Broquer"/>
+    </a>
+    <div class="ld-nav__links">
+      <a href="#modulos">Módulos</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#precios">Precios</a>
+    </div>
+    <div class="ld-nav__cta">
+      <a class="ld-btn-ghost" href="login.html">Iniciar sesión</a>
+      <a class="ld-btn-blue" href="registro.html">Crear cuenta</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────────── -->
+<header class="ld-hero">
+  <div class="ld-wrap ld-hero__in">
+    <div>
+      <div class="ld-hero__eyebrow">Plataforma operativa con IA</div>
+      <h1>La plataforma que impulsa tu <em>inmobiliaria.</em></h1>
+      <p class="ld-hero__sub">El primer AI Real Estate Operating System creado por agentes inmobiliarios para agentes inmobiliarios. Automatiza procesos, capta más propiedades y cierra más ventas. <strong>Somos lo que no sabías que necesitabas.</strong></p>
+      <div class="ld-hero__ctas">
+        <a class="ld-btn-blue" href="registro.html">
+          Empieza gratis
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a class="ld-btn-outline" href="#modulos">Ver funciones</a>
+      </div>
+      <div class="ld-trust">
+        <span>
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+          IA inteligente
+        </span>
+        <span>
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.5 4.5 0 002.25 15z"/></svg>
+          100% en la nube
+        </span>
+        <span>
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>
+          Seguro y confiable
+        </span>
+      </div>
+    </div>
+    <div class="ld-hero__media">
+      <div class="ld-hero__bar">
+        <span class="ld-hero__dot"></span><span class="ld-hero__dot"></span><span class="ld-hero__dot"></span>
+        <span class="ld-hero__url">broquer.app</span>
+      </div>
+      <video autoplay muted loop playsinline poster="animacion-broquer.png">
+        <source src="animacion-broquer.mp4" type="video/mp4"/>
+      </video>
+    </div>
+  </div>
+  <div class="ld-wrap">
+    <div class="ld-stats">
+      <div class="ld-stat"><div class="v">REOS</div><div class="l">Una sola plataforma para todo tu día</div></div>
+      <div class="ld-stat"><div class="v">9+</div><div class="l">Módulos profesionales</div></div>
+      <div class="ld-stat"><div class="v">24/7</div><div class="l">Broq, tu asistente con IA</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ── BENEFICIOS ──────────────────────────────────────────── -->
+<section class="ld-sec" id="beneficios">
+  <div class="ld-wrap">
+    <div class="ld-sec-head">
+      <div class="eyebrow">Beneficios</div>
+      <h2>Todo lo que necesitas en <em>un solo lugar</em></h2>
+      <p>Menos herramientas sueltas, menos hojas de cálculo, menos tiempo perdido. Broquer concentra la operación completa del agente profesional.</p>
+    </div>
+    <div class="ld-bens">
+      <article class="ld-ben">
+        <div class="ld-ben__ico">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/></svg>
+        </div>
+        <h3>Automatización</h3>
+        <p>Fichas técnicas, contratos, cálculos de ISR y estimaciones de valor listos en minutos, no en tardes completas.</p>
+      </article>
+      <article class="ld-ben">
+        <div class="ld-ben__ico">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>
+        </div>
+        <h3>IA inteligente</h3>
+        <p>Broq conoce tu inventario y trabaja contigo por voz o texto. Decisiones basadas en datos, no en corazonadas.</p>
+      </article>
+      <article class="ld-ben">
+        <div class="ld-ben__ico">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.518l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+        </div>
+        <h3>Más ventas</h3>
+        <p>Convierte más leads en clientes con un CRM que sí entiende cómo trabaja un agente inmobiliario en México.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── MÓDULOS ─────────────────────────────────────────────── -->
+<section class="ld-sec ld-sec--alt" id="modulos">
+  <div class="ld-wrap">
+    <div class="ld-sec-head">
+      <div class="eyebrow">Módulos</div>
+      <h2>Funciones diseñadas para <em>tu éxito</em></h2>
+      <p>Cada módulo resuelve un problema real del día a día del agente profesional. Míralos en acción.</p>
+    </div>
+
+    <div class="ld-mods">
+
+      <article class="ld-mod is-primary">
+        <div class="ld-mod__media">
+          <video controls preload="metadata" data-video><source src="videos/crm.mp4" type="video/mp4"/></video>
+          <div class="ld-mod__ph"><img src="isotipo-broquer.png" alt=""/><span>Video próximamente</span></div>
+        </div>
+        <div class="ld-mod__body">
+          <span class="ld-mod__tag free">Gratis · Úsalo hoy mismo</span>
+          <h3>CRM inmobiliario</h3>
+          <p>Contactos, leads, tareas y tu inventario de propiedades, organizados en un solo lugar. Sin costo, sin tarjeta, desde el primer minuto.</p>
+          <a class="ld-mod__cta" href="registro.html">
+            Crear mi cuenta gratis
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="ld-mod">
+        <div class="ld-mod__media">
+          <video controls preload="metadata" data-video><source src="videos/broq.mp4" type="video/mp4"/></video>
+          <div class="ld-mod__ph"><img src="isotipo-broquer.png" alt=""/><span>Video próximamente</span></div>
+        </div>
+        <div class="ld-mod__body">
+          <span class="ld-mod__tag">Broquer Max</span>
+          <h3>Broq — tu asistente con IA</h3>
+          <p>Pregúntale por tu inventario, pídele fichas, cálculos o ideas de venta. Broq conoce tus propiedades y trabaja por voz o texto, a cualquier hora.</p>
+        </div>
+      </article>
+
+      <article class="ld-mod">
+        <div class="ld-mod__media">
+          <video controls preload="metadata" data-video><source src="videos/avm.mp4" type="video/mp4"/></video>
+          <div class="ld-mod__ph"><img src="isotipo-broquer.png" alt=""/><span>Video próximamente</span></div>
+        </div>
+        <div class="ld-mod__body">
+          <span class="ld-mod__tag">Broquer Max</span>
+          <h3>Valuación inteligente</h3>
+          <p>Estima el valor de mercado de cualquier propiedad con comparables reales y análisis con inteligencia artificial. Llega a la cita de captación con números.</p>
+        </div>
+      </article>
+
+      <article class="ld-mod">
+        <div class="ld-mod__media">
+          <video controls preload="metadata" data-video><source src="videos/isr.mp4" type="video/mp4"/></video>
+          <div class="ld-mod__ph"><img src="isotipo-broquer.png" alt=""/><span>Video próximamente</span></div>
+        </div>
+        <div class="ld-mod__body">
+          <span class="ld-mod__tag">Broquer Max</span>
+          <h3>Calculadora de ISR</h3>
+          <p>Calcula el impuesto por enajenación de inmuebles en minutos, con deducciones y exenciones. Respuestas claras para tus clientes antes de firmar.</p>
+        </div>
+      </article>
+
+      <article class="ld-mod">
+        <div class="ld-mod__media">
+          <video controls preload="metadata" data-video><source src="videos/contratos.mp4" type="video/mp4"/></video>
+          <div class="ld-mod__ph"><img src="isotipo-broquer.png" alt=""/><span>Video próximamente</span></div>
+        </div>
+        <div class="ld-mod__body">
+          <span class="ld-mod__tag">Broquer Max</span>
+          <h3>Contratos en minutos</h3>
+          <p>Genera contratos de compraventa y arrendamiento listos para revisión, con los datos de tu operación. Sin machotes viejos ni copiar y pegar.</p>
+        </div>
+      </article>
+
+      <article class="ld-mod">
+        <div class="ld-mod__media">
+          <video controls preload="metadata" data-video><source src="videos/fichas.mp4" type="video/mp4"/></video>
+          <div class="ld-mod__ph"><img src="isotipo-broquer.png" alt=""/><span>Video próximamente</span></div>
+        </div>
+        <div class="ld-mod__body">
+          <span class="ld-mod__tag">Broquer Max</span>
+          <h3>Fichas técnicas profesionales</h3>
+          <p>Convierte cualquier propiedad en una ficha técnica en PDF con diseño impecable, lista para compartir por WhatsApp con tus clientes.</p>
+        </div>
+      </article>
+
+      <article class="ld-mod">
+        <div class="ld-mod__media">
+          <video controls preload="metadata" data-video><source src="videos/imagenes.mp4" type="video/mp4"/></video>
+          <div class="ld-mod__ph"><img src="isotipo-broquer.png" alt=""/><span>Video próximamente</span></div>
+        </div>
+        <div class="ld-mod__body">
+          <span class="ld-mod__tag">Broquer Max</span>
+          <h3>Editor de imágenes con IA</h3>
+          <p>Limpia, mejora y prepara las fotos de tus propiedades automáticamente. Fotos que venden, sin contratar a un diseñador.</p>
+        </div>
+      </article>
+
+      <article class="ld-mod">
+        <div class="ld-mod__media">
+          <video controls preload="metadata" data-video><source src="videos/ads.mp4" type="video/mp4"/></video>
+          <div class="ld-mod__ph"><img src="isotipo-broquer.png" alt=""/><span>Video próximamente</span></div>
+        </div>
+        <div class="ld-mod__body">
+          <span class="ld-mod__tag">Broquer Max</span>
+          <h3>Anuncios en Facebook</h3>
+          <p>Crea campañas de captación de clientes en Meta desde la plataforma, con textos generados por IA para cada propiedad.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── NOSOTROS ────────────────────────────────────────────── -->
+<section class="ld-sec" id="nosotros">
+  <div class="ld-wrap">
+    <div class="ld-sec-head">
+      <div class="eyebrow">Nosotros</div>
+      <h2>Creado por <em>tiburones inmobiliarios</em></h2>
+    </div>
+    <div class="ld-about">
+      <div class="ld-about__txt">
+        <p>Somos el<strong> primer AI Real Estate Operating System (REOS) creado por agentes inmobiliarios para agentes inmobiliarios</strong>: literalmente un sistema operativo con inteligencia artificial que concentra en una sola plataforma todo lo que un agente inmobiliario profesional necesita para operar. Somos lo que requieres y mereces.</p>
+        <p>Como<strong> agentes inmobiliarios</strong> hemos asistido a citas de captación, hemos necesitado el ISR para ayer, nos han pedido firmar un contrato urgentemente. Broquer existe porque lo necesitábamos.</p>
+        <p>Por eso cada módulo resuelve un problema real, con el rigor de la práctica profesional y la velocidad que un verdadero tiburón necesita. <strong>Somos lo que no sabías que necesitabas.</strong></p>
+      </div>
+      <div class="ld-quote">
+        <p>El primer <em>AI Real Estate Operating System</em> creado por agentes inmobiliarios para agentes inmobiliarios.</p>
+        <div class="who">Broquer · Morelia, Michoacán</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRECIOS ─────────────────────────────────────────────── -->
+<section class="ld-sec ld-sec--alt" id="precios">
+  <div class="ld-wrap">
+    <div class="ld-sec-head" style="text-align:center;margin-left:auto;margin-right:auto;">
+      <div class="eyebrow">Precios</div>
+      <h2>Planes que se adaptan a <em>tu inmobiliaria</em></h2>
+      <p>Todo el ecosistema por $899 al mes. Si son varios, hablamos.</p>
+    </div>
+    <div class="ld-planes">
+
+      <div class="ld-price ld-price--destacado">
+        <div class="ld-price__head">
+          <span class="ld-price__badge">Recomendado</span>
+          <div class="name">Broquer Max</div>
+          <div class="sub">Para un agente</div>
+          <div class="ld-price__precio">$899<small>al mes</small></div>
+        </div>
+        <div class="ld-price__body">
+          <ul class="ld-price__list">
+            <li>Broq, tu superasistente con inteligencia artificial</li>
+            <li>Estimaciones de valor inteligentes</li>
+            <li>Supercalculadora de ISR por enajenación</li>
+            <li>Contratos de promesa de compraventa y arrendamiento y próximamente de prestación de servicios</li>
+            <li>Fichas técnicas profesionales en PDF</li>
+            <li>Editor de imágenes con IA. ¡Hasta 20 a la vez!</li>
+            <li>Anuncios de Facebook</li>
+            <li>CRM completo: contactos, leads, tareas e inventario, etc.</li>
+          </ul>
+          <a class="ld-btn-blue ld-price__cta" href="registro.html">Crear mi cuenta</a>
+          <div class="ld-price__note">Crea tu cuenta y comienza a usar tu CRM gratis hoy mismo</div>
+        </div>
+      </div>
+
+      <div class="ld-price">
+        <div class="ld-price__head">
+          <div class="name">Broquer para empresas</div>
+          <div class="sub">Para tu agencia inmobiliaria</div>
+          <div class="ld-price__precio">A tu medida</div>
+        </div>
+        <div class="ld-price__body">
+          <ul class="ld-price__list">
+            <li>Broquer Max para cada agente de tu equipo</li>
+            <li>Mismo inventario para todo el equipo</li>
+            <li>Tú decides qué información sensible puede ver tu equipo</li>
+            <li>Solo tú puedes conectar Facebook o API keys</li>
+            <li>Puedes conectar varios números de WhatsApp</li>
+            <li>Si uno de tus agentes se va tú conservas contactos y propiedades</li>
+            <li>Plan a tu medida</li>
+          </ul>
+          <a class="ld-btn-outline ld-price__cta" href="mailto:hola@broquer.app?subject=Broquer%20para%20empresas">Contáctanos</a>
+          <div class="ld-price__note">Analizamos el tamaño de tu equipo y tus necesidades</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── APP STORE ───────────────────────────────────────────── -->
+<section class="ld-sec">
+  <div class="ld-wrap">
+    <div class="ld-appstore">
+      <div class="ld-appstore__eyebrow">También disponible para iPhone y iPad</div>
+      <h2>Lleva tu copiloto a todas partes</h2>
+      <p>Todo lo que ya sabes que hace Broquer también es capaz de hacerlo en tu iPhone o iPad.</p>
+      <a class="ld-appstore__badge" href="https://apps.apple.com/us/app/broquer/id6775727897" target="_blank" rel="noopener">
+        <img src="appstore-badge.webp" alt="Descárgalo en el App Store"/>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA FINAL ───────────────────────────────────────────── -->
+<section class="ld-final">
+  <div class="ld-wrap">
+    <h2>¿Listo para transformar tu inmobiliaria?</h2>
+    <p>Únete a los agentes que están cerrando más.</p>
+    <a class="ld-btn-white" href="registro.html">
+      Empieza gratis hoy
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────────────────── -->
+<footer class="ld-foot">
+  <div class="ld-foot__in">
+    <img src="logotipo-black.png" alt="Broquer"/>
+    <div class="ld-foot__links">
+      <a href="login.html">Iniciar sesión</a>
+      <a href="registro.html">Crear cuenta</a>
+      <a href="soporte.html">Soporte</a>
+      <a href="legal.html">Términos y privacidad</a>
+    </div>
+    <a class="ld-foot__badge" href="https://apps.apple.com/us/app/broquer/id6775727897" target="_blank" rel="noopener">
+      <img src="appstore-badge.webp" alt="Descárgalo en el App Store"/>
+    </a>
+    <span class="ld-foot__meta"><!-- AUDIT-EXEMPT-LINE: insignia oficial de Meta (marca externa) -->
+      <img src="meta-tech-provider.png" alt="Meta Tech Provider"/>
+    </span>
+    <div class="ld-foot__copy">Broquer 2026</div>
+  </div>
+</footer>
+
+<script>
+/* Si el video de un módulo aún no existe en /videos, mostramos el
+   placeholder "Video próximamente" en lugar de un reproductor roto. */
+document.querySelectorAll('.ld-mod').forEach(function (card) {
+  var video = card.querySelector('video[data-video]');
+  if (!video) return;
+  var src = video.querySelector('source');
+  function fallback() { card.classList.add('no-video'); }
+  video.addEventListener('error', fallback);
+  if (src) src.addEventListener('error', fallback);
+  video.addEventListener('loadedmetadata', function () {
+    if (!video.duration || isNaN(video.duration)) fallback();
+  });
+});
+
+/* Si ya hay sesión activa, el botón "Iniciar sesión" lleva directo al panel. */
+(function () {
+  try {
+    var tok = localStorage.getItem('sb_token') || sessionStorage.getItem('sb_token');
+    if (tok) {
+      document.querySelectorAll('a[href="login.html"]').forEach(function (a) {
+        a.href = 'index.html';
+        if (a.classList.contains('ld-btn-ghost')) a.textContent = 'Entrar a mi panel';
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Broquer — Inicio</title>
+<link rel="manifest" href="manifest.json"/>
+<link rel="icon" type="image/png" href="isotipo-black.png"/>
+<link rel="apple-touch-icon" href="isotipo-black.png"/>
+<meta name="theme-color" content="#FFFFFF"/><!-- AUDIT-EXEMPT-LINE: meta no acepta var(); espejo de --bone -->
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Broquer"/>
+<link rel="stylesheet" href="brokr-theme.css"/>
+<style>
+/* ─── Dashboard — "Broquer Design System 2026" ─────────────────
+   Blanco dominante · azul Broquer como acción · gris 900 tinta. */
+.dash-scroll { padding: 28px 28px 56px; max-width: 1180px; margin: 0 auto; }
+@media (max-width: 720px) { .dash-scroll { padding: 16px 14px 40px; } }
+
+/* ── HERO (tarjeta blanca) ── */
+.sky-hero {
+  background: var(--bone); border: 1px solid var(--line-2);
+  border-radius: var(--r-lg); padding: 30px 30px 24px;
+  box-shadow: var(--shadow-xs);
+}
+.sky-hero__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.sky-hero__eyebrow {
+  display: inline-flex; align-items: center;
+  font-size: var(--fs-label-3); font-weight: 700; letter-spacing: 0.02em;
+  color: var(--sky-blue); background: var(--forest-soft);
+  padding: 5px 12px; border-radius: var(--r-pill); margin-bottom: 14px;
+}
+.sky-hero__title { font-family: var(--font-display); font-size: var(--fs-h1); font-weight: 800; letter-spacing: -0.035em; color: var(--ink); line-height: 1.1; }
+#dash-greet { color: var(--ink); }
+.sky-hero__title em { font-style: normal; color: var(--sky-blue); }
+.sky-hero__date { text-align: right; font-size: var(--fs-sm); color: var(--ink-3); }
+.sky-hero__date .label { display: block; font-size: var(--fs-label-3); letter-spacing: 0.02em; color: var(--ink-3); margin-bottom: 4px; font-weight: 700; }
+.sky-hero__kpis { display: flex; gap: 0; margin-top: 26px; border-top: 1px solid var(--line); padding-top: 20px; }
+.sky-kpi { flex: 1; padding-right: 20px; }
+.sky-kpi + .sky-kpi { border-left: 1px solid var(--line); padding-left: 20px; }
+.sky-kpi__value { font-family: var(--font-display); font-size: var(--fs-display); font-weight: 800; color: var(--ink); line-height: 1; letter-spacing: -0.04em; }
+.sky-kpi__label { font-size: var(--fs-sm); color: var(--ink-3); margin-top: 8px; }
+@media (max-width: 560px) { .sky-hero { padding: 22px 20px 18px; } .sky-hero__title { font-size: var(--fs-h2); } .sky-kpi__value { font-size: var(--fs-h2); } .sky-hero__date { text-align: left; } }
+
+/* ── Espacio de video ── */
+.home-video { margin-top: 24px; }
+.home-video__el {
+  display: block; width: 100%; aspect-ratio: 16 / 9;
+  border-radius: var(--r-lg); background: var(--paper);
+  object-fit: cover; border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-xs);
+}
+@media (max-width: 560px) { .home-video { margin-top: 18px; } }
+
+/* ── CTA azul (Broq) ── */
+.ai-card {
+  background: var(--sky-blue); border-radius: var(--r-lg);
+  padding: 32px 30px; margin-top: 24px; position: relative; overflow: hidden;
+  background-image: linear-gradient(120deg, var(--sky-blue) 0%, var(--sky-blue-press) 100%);
+}
+.ai-card h3 { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 800; letter-spacing: -0.03em; color: #fff; margin-bottom: 10px; line-height: 1.15; }
+.ai-card p { font-size: var(--fs-body); color: rgba(255,255,255,.88); line-height: 1.6; margin-bottom: 20px; max-width: 60ch; }
+.ai-card__btn {
+  background: var(--bone); color: var(--sky-blue); border: none; height: 48px; padding: 0 22px;
+  border-radius: var(--r-sm); font-size: var(--fs-body); font-weight: 700; cursor: pointer; font-family: inherit;
+  display: inline-flex; align-items: center; gap: 8px; transition: transform var(--dur) var(--ease);
+}
+.ai-card__btn:hover { transform: translateX(2px); }
+
+/* ── Tarjeta de próximos pendientes/citas ── */
+#notif-lista { display: flex; flex-direction: column; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+.notif-item {
+  display: flex; align-items: center; gap: var(--sp-3);
+  background: rgba(255,255,255,0.14); border-radius: var(--r-sm); padding: var(--sp-3) var(--sp-4);
+}
+.notif-item__txt { flex: 1; min-width: 0; font-size: var(--fs-sm); font-weight: 600; color: #fff; }
+.notif-item__due { font-size: var(--fs-xs); color: rgba(255,255,255,.85); white-space: nowrap; }
+.notif-item__due.is-overdue { color: #fff; font-weight: 700; }
+.notif-link { font-size: var(--fs-sm); font-weight: 700; color: #fff; text-decoration: underline; }
+
+/* ── App Store (bloque oscuro) ── */
+.appstore-card {
+  background: var(--ink); border-radius: var(--r-lg);
+  padding: 24px 28px; margin-top: 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+}
+.appstore-card__eyebrow { font-size: var(--fs-label-3); letter-spacing: 0.02em; color: var(--sky-blue-on-dark); margin-bottom: 6px; font-weight: 700; }
+.appstore-card__title { font-family: var(--font-display); font-size: var(--fs-h5); font-weight: 700; letter-spacing: -0.02em; color: #fff; }
+.appstore-card__badge { display: block; line-height: 0; flex-shrink: 0; }
+.appstore-card__badge img { height: 42px; width: auto; display: block; }
+@media (max-width: 560px) { .appstore-card { padding: 20px; } .appstore-card__title { font-size: var(--fs-sm); } }
+
+/* ── Pie discreto: insignia Meta Tech Provider ── */
+.dash-foot {
+  margin-top: 24px; padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+}
+.dash-foot img { height: 22px; width: auto; display: block; opacity: .4; transition: opacity var(--dur) var(--ease); }
+.dash-foot:hover img { opacity: .75; }
+</style>
+</head>
+<body data-app="home">
+
+<div class="dash-scroll">
+
+  <!-- HERO navy -->
+  <section class="sky-hero">
+    <div class="sky-hero__top">
+      <div>
+        <div class="sky-hero__eyebrow">El co-piloto del agente inmobiliario</div>
+        <h1 class="sky-hero__title"><span id="dash-greet">Buenos días,</span> <em id="dash-firstname">—</em></h1>
+      </div>
+      <div class="sky-hero__date">
+        <span class="label">Hoy</span>
+        <span id="dash-date">— —</span>
+      </div>
+    </div>
+    <div class="sky-hero__kpis">
+      <div class="sky-kpi"><div class="sky-kpi__value" id="kpi-props">—</div><div class="sky-kpi__label">Inmuebles activos</div></div>
+      <div class="sky-kpi"><div class="sky-kpi__value" id="kpi-contacts">—</div><div class="sky-kpi__label">Contactos</div></div>
+      <div class="sky-kpi"><div class="sky-kpi__value" id="kpi-horas">—</div><div class="sky-kpi__label">Horas ahorradas</div></div>
+    </div>
+  </section>
+
+  <!-- Próximas tareas y citas -->
+  <div class="ai-card" id="notif-card" hidden>
+    <h3>Tus próximos pendientes</h3>
+    <div id="notif-lista"></div>
+  </div>
+
+  <!-- Espacio de video (se actualiza periódicamente: reemplaza videos/inicio.mp4) -->
+  <section class="home-video">
+    <video class="home-video__el" src="videos/inicio.mp4" autoplay muted loop playsinline preload="metadata" controls></video>
+  </section>
+
+  <!-- CTA Broq -->
+  <div class="ai-card">
+    <h3>Broq, tu asistente inmobiliario, listo cuando lo necesites.</h3>
+    <p>Pregúntame sobre valuaciones, ISR, contratos o cualquier duda del mercado. Estoy aquí para ayudarte a cerrar más rápido.</p>
+    <button class="ai-card__btn" type="button" onclick="window.toggleShaarkPopup ? window.toggleShaarkPopup(true) : document.getElementById('bk-shaark-fab')?.click()">
+      Abrir Broq
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+    </button>
+  </div>
+
+  <!-- App Store -->
+  <div class="appstore-card">
+    <div class="appstore-card__txt">
+      <div class="appstore-card__eyebrow">También disponible en iOS</div>
+      <div class="appstore-card__title">Lleva Broquer contigo a todas partes</div>
+    </div>
+    <a href="https://apps.apple.com/us/app/broquer/id6775727897" target="_blank" rel="noopener" class="appstore-card__badge">
+      <img src="appstore-badge.webp" alt="Descárgalo en el App Store"/>
+    </a>
+  </div>
+
+  <!-- Pie -->
+  <div class="dash-foot"><!-- AUDIT-EXEMPT-LINE: insignia oficial de Meta (marca externa) -->
+    <img src="meta-tech-provider.png" alt="Meta Tech Provider"/>
+  </div>
+
+</div>
+
+<script src="app-shell.js" defer></script>
+<script src="capacitor-bridge.js" defer></script>
+
+<script>
+/* Date + greeting (no-auth, runs immediately) */
+(function(){
+  const d = new Date();
+  const fmt = d.toLocaleDateString('es-MX', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  const dateEl = document.getElementById('dash-date');
+  if (dateEl) dateEl.textContent = fmt.charAt(0).toUpperCase() + fmt.slice(1);
+  const h = d.getHours();
+  const greet = h < 12 ? 'Buenos días' : (h < 19 ? 'Buenas tardes' : 'Buenas noches');
+  const gEl = document.getElementById('dash-greet');
+  if (gEl) gEl.textContent = `${greet},`;
+})();
+
+/* When the shell finishes auth, populate first name + KPIs */
+window.addEventListener('brokr-shell-ready', async (e) => {
+  const profile = e.detail?.profile;
+  const first = (profile?.fullName || '').split(' ')[0];
+  const fnEl = document.getElementById('dash-firstname');
+  if (fnEl) fnEl.textContent = first || '—';
+
+  const SB_URL = 'https://urtgysmtnvoqaljuhntz.supabase.co';
+  const SB_KEY = 'sb_publishable_EVGLfmHVorBpQQWAh-vypA_hANNk_-i';
+
+  // Cuenta exacta con HEAD + Prefer: count=exact (no descarga registros).
+  // El header Content-Range trae "0-0/<total>" (o "*/<total>" cuando hay filtro).
+  // Usa window.brokrSb si está cargado (auto-refresh + retry en 401);
+  // fallback al fetch manual con token actual.
+  async function fxCount(path) {
+    try {
+      const opts = {
+        method: 'HEAD',
+        headers: {
+          Prefer: 'count=exact',
+          Range: '0-0',
+        },
+      };
+      let r;
+      if (window.brokrSb && window.brokrSb.fetch) {
+        r = await window.brokrSb.fetch('rest/v1/' + path, opts);
+      } else {
+        const tok = localStorage.getItem('sb_token') || sessionStorage.getItem('sb_token') || SB_KEY;
+        r = await fetch(SB_URL + '/rest/v1/' + path, {
+          ...opts,
+          headers: { ...opts.headers, apikey: SB_KEY, Authorization: 'Bearer ' + tok },
+        });
+      }
+      if (!r.ok && r.status !== 206) return 0;
+      const cr = r.headers.get('Content-Range') || '';
+      const total = cr.split('/').pop();
+      return Number(total) || 0;
+    } catch (err) { return 0; }
+  }
+
+  let nProps = 0, nContacts = 0, nContratos = 0;
+  try {
+    nProps = await fxCount('propiedades?estatus=eq.activa&select=id');
+    document.getElementById('kpi-props').textContent = nProps;
+  } catch (e) {}
+  try {
+    nContacts = await fxCount('contactos?select=id');
+    document.getElementById('kpi-contacts').textContent = nContacts;
+  } catch (e) {}
+  try {
+    nContratos = await fxCount('contratos?select=id');
+  } catch (e) {}
+
+  // Horas ahorradas: estimación realista, con tope de 3.5 h/día desde el alta.
+  //   Inmueble activo (ficha + fotos + datos):  9 min  → 0.15 h
+  //   Contacto en CRM (alta + seguimiento):    1.2 min → 0.02 h
+  //   Contrato generado (redacción + formato):15 min  → 0.25 h
+  const brutoHoras = nProps * 0.15 + nContacts * 0.02 + nContratos * 0.25;
+  // Tope diario: nunca más de 3.5 h/día desde la fecha de alta.
+  const created = profile?.user?.created_at;
+  let topeHoras = Infinity;
+  if (created) {
+    const diasUso = Math.max(1, (Date.now() - new Date(created).getTime()) / 86400000);
+    topeHoras = diasUso * 3.5;
+  }
+  const horas = Math.max(0, Math.round(Math.min(brutoHoras, topeHoras)));
+  const horasEl = document.getElementById('kpi-horas');
+  if (horasEl) horasEl.textContent = horas;
+
+  cargarNotificaciones();
+});
+
+/* ── Tus próximos pendientes/citas (tareas con fecha, sin completar) ── */
+async function cargarNotificaciones() {
+  const card = document.getElementById('notif-card');
+  const lista = document.getElementById('notif-lista');
+  try {
+    const path = 'tareas?select=id,titulo,fecha_entrega&completada=eq.false&fecha_entrega=not.is.null'
+      + '&order=fecha_entrega.asc&limit=6';
+    let filas;
+    if (window.brokrSb && window.brokrSb.rest) {
+      filas = await window.brokrSb.rest(path, { method: 'GET' });
+    } else {
+      const SB_URL = 'https://urtgysmtnvoqaljuhntz.supabase.co';
+      const SB_KEY = 'sb_publishable_EVGLfmHVorBpQQWAh-vypA_hANNk_-i';
+      const tok = localStorage.getItem('sb_token') || sessionStorage.getItem('sb_token');
+      if (!tok) return;
+      const r = await fetch(SB_URL + '/rest/v1/' + path, {
+        headers: { apikey: SB_KEY, Authorization: 'Bearer ' + tok },
+      });
+      filas = r.ok ? await r.json() : [];
+    }
+    if (!Array.isArray(filas) || !filas.length) return; // sin pendientes con fecha: la tarjeta se queda oculta
+
+    const ahora = new Date();
+    const enUnaSemana = new Date(ahora.getTime() + 7 * 86400000);
+    const relevantes = filas.filter(t => {
+      const d = new Date(t.fecha_entrega);
+      return d < enUnaSemana; // vencidas + próximos 7 días
+    });
+    if (!relevantes.length) return;
+
+    lista.innerHTML = relevantes.map(t => {
+      const d = new Date(t.fecha_entrega);
+      const vencida = d < ahora;
+      const fmt = d.toLocaleDateString('es-MX', { day: '2-digit', month: 'short' }) + ' · ' +
+        d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+      return `<div class="notif-item">
+        <span class="notif-item__txt">${(t.titulo || '').replace(/</g, '&lt;')}</span>
+        <span class="notif-item__due${vencida ? ' is-overdue' : ''}">${vencida ? 'Vencida · ' : ''}${fmt}</span>
+      </div>`;
+    }).join('') + '<a class="notif-link" href="tareas.html">Ver todas en Tareas</a>';
+    card.hidden = false;
+  } catch (e) {
+    // Sin conexión o sesión: la tarjeta simplemente no aparece, no rompe el dashboard.
+  }
+}
+</script>
+</body>
+</html>
